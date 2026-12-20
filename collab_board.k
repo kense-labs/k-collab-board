@@ -1,7 +1,7 @@
 namespace collab_board;
 
 import std;
-import .internal.core;
+import .internal.collab_board_core;
 
 struct Board {
     version:    i64    = 1,
@@ -25,7 +25,7 @@ fn board_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn move_card(b: Board&, src_col: i64, dst_col: i64, base_ver: i64) -> MoveOutcome {
-    if !core::valid_col(src_col) || !core::valid_col(dst_col) {
+    if !collab_board_core::valid_col(src_col) || !collab_board_core::valid_col(dst_col) {
         return MoveOutcome { ok: false, rc: 1, version: b.version, dst_count: 0 };
     }
     if base_ver != b.version {
