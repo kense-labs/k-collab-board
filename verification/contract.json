@@ -1,0 +1,8 @@
+{
+  "scope": "看板列卡片移动与 WIP 在制品上限守卫，执行乐观锁版本校验并防止超出目标列 WIP 容量。",
+  "domain": "版本冲突、WIP 上限与合法跨列移动共 16 组看板列操作验证。",
+  "mutant": [
+    "    if dst_col != src_col && b.col_counts[dst_col] >= b.wip_limit {",
+    "    if dst_col != src_col && b.col_counts[dst_col] > b.wip_limit {"
+  ]
+}
