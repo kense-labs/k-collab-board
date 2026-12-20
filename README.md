@@ -1,6 +1,6 @@
 # k-collab-board
 
-K1915 · 看板列顺序 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1915 · 看板列顺序 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 看板列卡片移动与 WIP 在制品上限守卫，执行乐观锁版本校验并防止超出目标列 WIP 容量。
 
@@ -11,7 +11,7 @@ K1915 · 看板列顺序 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_board;`：
 
 ```sh
-k add kense-labs/k-collab-board --version "^0.1.0"
+k add kense-labs/k-collab-board --version "^0.1.1"
 k lock
 k audit
 ```
