@@ -16,7 +16,7 @@ struct MoveOutcome {
     dst_count: i64  = 0,
 }
 
-fn board_diagnostic(rc: i64) -> const u8[:] {
+inline fn board_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_board_column"; }
     if rc == 2 { return "stale_board_version"; }
@@ -24,22 +24,22 @@ fn board_diagnostic(rc: i64) -> const u8[:] {
     return "destination_wip_limit_reached";
 }
 
-fn move_card(b: Board&, src_col: i64, dst_col: i64, base_ver: i64) -> MoveOutcome {
+inline fn move_card(b: Board&, src_col: i64, dst_col: i64, base_ver: i64) -> MoveOutcome {
     if !collab_board_core::valid_col(src_col) || !collab_board_core::valid_col(dst_col) {
         return MoveOutcome { ok: false, rc: 1, version: b.version, dst_count: 0 };
     }
     if base_ver != b.version {
         return MoveOutcome { ok: false, rc: 2, version: b.version, dst_count: b.col_counts[dst_col] };
     }
-    if b.col_counts[src_col] <= 0 {
-        return MoveOutcome { ok: false, rc: 3, version: b.version, dst_count: b.col_counts[dst_col] };
+    if b.col_counts[src_col & 3] <= 0 {
+        return MoveOutcome { ok: false, rc: 3, version: b.version, dst_count: b.col_counts[dst_col & 3] };
     }
     if dst_col != src_col && b.col_counts[dst_col] >= b.wip_limit {
-        return MoveOutcome { ok: false, rc: 4, version: b.version, dst_count: b.col_counts[dst_col] };
+        return MoveOutcome { ok: false, rc: 4, version: b.version, dst_count: b.col_counts[dst_col & 3] };
     }
     if dst_col != src_col {
-        b.col_counts[src_col] -= 1;
-        b.col_counts[dst_col] += 1;
+        b.col_counts[src_col & 3] -= 1;
+        b.col_counts[dst_col & 3] += 1;
     }
     b.version += 1;
     return MoveOutcome { ok: true, rc: 0, version: b.version, dst_count: b.col_counts[dst_col] };
